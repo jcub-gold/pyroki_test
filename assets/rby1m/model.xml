@@ -1,0 +1,372 @@
+<mujoco model="RB_Y1M">
+  <compiler angle="radian" autolimits="true" eulerseq="xyz" />
+
+  <default>
+    <motor ctrllimited="true" ctrlrange="-100 100" />
+    <velocity ctrllimited="true" />
+    <position ctrllimited="true" kp="4000" kv="400" />
+
+    <default class="visual">
+      <geom group="2" type="mesh" contype="0" conaffinity="0" />
+    </default>
+    <default class="collision">
+      <geom group="3" type="mesh" />
+    </default>
+    <default class="in-model-collision">
+      <geom group="2" contype="0" conaffinity="0" rgba="0.3 0 0 0.0" />
+    </default>
+    <joint armature="10" damping="50" range="-3.14 3.14" />
+    <material specular="0.5" shininess="0.25" />
+  </default>
+
+  <visual>
+    <map force="0.1" zfar="30"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <quality shadowsize="4096"/>
+    <global offwidth="800" offheight="800"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="512" />
+    <texture name="plane" type="2d" builtin="checker" rgb1=".2 .3 .4" rgb2=".1 0.15 0.2" width="512" height="512"
+      mark="cross" markrgb=".8 .8 .8" />
+    <material name="plane" reflectance="0.3" texture="plane" texrepeat="1 1" texuniform="true" />
+    <!-- <mesh name="base" file="./meshes/base.dae" /> -->
+    <!-- <mesh name="LINK_1" file="./meshes/LINK_1.dae" />
+    <mesh name="LINK_2" file="./meshes/LINK_2.dae" />
+    <mesh name="LINK_3" file="./meshes/LINK_3.dae" />
+    <mesh name="LINK_4" file="./meshes/LINK_4.dae" />
+    <mesh name="LINK_5" file="./meshes/LINK_5.dae" />
+    <mesh name="LINK_6" file="./meshes/LINK_6.dae" />
+    <mesh name="LINK_7" file="./meshes/LINK_7.dae" />
+    <mesh name="LINK_8" file="./meshes/LINK_8.dae" />
+    <mesh name="LINK_9" file="./meshes/LINK_9.dae" />
+    <mesh name="LINK_10" file="./meshes/LINK_10.dae" />
+    <mesh name="LINK_11" file="./meshes/LINK_11.dae" />
+    <mesh name="LINK_12" file="./meshes/LINK_12.dae" />
+    <mesh name="LINK_13" file="./meshes/LINK_13.dae" />
+    <mesh name="LINK_14" file="./meshes/LINK_14.dae" />
+    <mesh name="LINK_15" file="./meshes/LINK_15.dae" />
+    <mesh name="LINK_16" file="./meshes/LINK_16.dae" />
+    <mesh name="LINK_17" file="./meshes/LINK_17.dae" />
+    <mesh name="LINK_18" file="./meshes/LINK_18.dae" />
+    <mesh name="LINK_19" file="./meshes/LINK_19.dae" />
+    <mesh name="LINK_20" file="./meshes/LINK_20.dae" />
+    <mesh name="EE_BODY" file="./meshes/EE_BODY.dae" />
+    <mesh name="EE_FINGER" file="./meshes/EE_FINGER.dae" />
+    <mesh name="FT_SENSOR_L" file="./meshes/FT_SENSOR_L.dae" />
+    <mesh name="FT_SENSOR_R" file="./meshes/FT_SENSOR_R.dae" />
+    <mesh name="MECANUM_WHEEL_M" file="./meshes/MECANUM_WHEEL_M.dae" />
+    <mesh name="MECANUM_WHEEL" file="./meshes/MECANUM_WHEEL.dae" />
+    <mesh name="PAN_TILT_1" file="./meshes/PAN_TILT_1.dae" />
+    <mesh name="PAN_TILT_2" file="./meshes/PAN_TILT_2.dae" />
+    <mesh name="PAN_TILT_3" file="./meshes/PAN_TILT_3.dae" />
+    <mesh name="WHEEL" file="./meshes/WHEEL.dae" /> --> 
+  </asset>
+
+
+  <worldbody>
+    <geom name="floor" pos="0 0 0" size="0 0 .25" type="plane" material="plane" condim="1"
+      solimp="0.95 0.99 0.001 0.5 2" friction="0.05 0.001 0.05" />
+    <light directional="true" diffuse=".8 .8 .8" specular="0 0 0" pos="0 0 5" dir="0 0 -1" castshadow="false" />
+    <camera name="fixed" pos="0 -3.0 0.20350000000000001" xyaxes="1 0 0 0 0 1" />
+    <camera name="track" mode="trackcom" pos="0 -3.0 0.20350000000000001" xyaxes="1 0 0 0 0 1" />
+    <body name="root">
+      <freejoint name="root" />
+      <site name="imu" size="0.01" pos="0 0 0" />
+      <body name="base">
+        <inertial pos="-0.0615794 -0.00142271 0.135139" quat="0.00383057 0.733861 -0.00742942 0.679248" mass="60.0804" diaginertia="3.77525 2.99424 1.36264" />
+        <!-- <geom mesh="base" class="visual" /> -->
+        <body name="wheel_fr_link" pos="0.243 -0.245 0.076">
+          <inertial pos="-0.00010511 0.0009458 0" quat="0.707046 0 0 0.707168" mass="2.5441" diaginertia="0.00616429 0.00470985 0.00470754" />
+          <joint name="wheel_fr" pos="0 0 0" axis="0 1 0" limited="false" />
+        </body>
+        <body name="wheel_fl_link" pos="0.243 0.245 0.076">
+          <inertial pos="-0.00010433 -0.00094577 0" quat="0.707168 0 0 0.707046" mass="2.54418" diaginertia="0.00616468 0.00471013 0.00470782" />
+          <joint name="wheel_fl" pos="0 0 0" axis="0 1 0" limited="false" />
+        </body>
+        <body name="wheel_rr_link" pos="-0.247 -0.245 0.076">
+          <inertial pos="-0.00010511 0.0009458 0" quat="0.707046 0 0 0.707168" mass="2.5441" diaginertia="0.00616429 0.00470985 0.00470754" />
+          <joint name="wheel_rr" pos="0 0 0" axis="0 1 0" limited="false" />
+        </body>
+        <body name="wheel_rl_link" pos="-0.247 0.245 0.076">
+          <inertial pos="-0.00010433 -0.00094577 0" quat="0.707168 0 0 0.707046" mass="2.54418" diaginertia="0.00616468 0.00471013 0.00470782" />
+          <joint name="wheel_rl" pos="0 0 0" axis="0 1 0" limited="false" />
+        </body>
+        <body name="link_torso_0" pos="0 0 0.2965">
+          <inertial pos="-0.0884841 0.00021367 4.6e-07" quat="0.443798 0.550483 -0.443815 0.55049" mass="2.24282" diaginertia="0.0189253 0.0143368 0.00985172" />
+          <joint name="torso_0" pos="0 0 0" axis="1 0 0" range="-0.261799 0.261799" actuatorfrcrange="-270 270" />
+          <!-- <geom size="0.105 0.115" pos="-0.115 0 0" quat="0.707105 0 0.707108 0" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+          <geom type="capsule" size="0.105 0.230" pos="-0.115 0 0" quat="0.707105 0 0.707108 0" class="collision" />
+          <body name="link_torso_1">
+            <inertial pos="0.00728955 -0.0172852 0.0691138" quat="0.997768 -0.0453891 0.0382115 -0.0306483" mass="9.72163" diaginertia="0.149421 0.139376 0.0275059" />
+            <joint name="torso_1" pos="0 0 0" axis="0 1 0" range="-0.523599 1.5708" actuatorfrcrange="-270 270" />
+            <!-- <geom size="0.115 0.11" pos="0.01 0 0.24" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+            <geom type="capsule" size="0.115 0.220" pos="0.01 0 0.24" class="collision" />
+            <body name="link_torso_2" pos="0 0 0.35">
+              <inertial pos="0.00653835 -0.0176954 0.0563658" quat="0.99687 -0.052526 0.0433482 -0.0401474" mass="9.21692" diaginertia="0.12242 0.116748 0.0292915" />
+              <joint name="torso_2" pos="0 0 0" axis="0 1 0" range="-2.61799 1.5708" actuatorfrcrange="-270 270" />
+              <!-- <geom size="0.095 0.08" pos="0.025 0 0.23" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+              <geom type="capsule" size="0.095 0.1600" pos="0.025 0 0.23" class="collision"/>
+              <body name="link_torso_3" pos="0 0 0.35">
+                <inertial pos="-0.00574156 -0.0172598 5.61e-05" quat="0.0913806 0.682262 -0.18841 0.700478" mass="4.18679" diaginertia="0.00955618 0.00946572 0.00832635" />
+                <joint name="torso_3" pos="0 0 0" axis="0 1 0" range="-0.785398 1.5708" actuatorfrcrange="-120 120" />
+                <body name="link_torso_4">
+                  <inertial pos="-0.0909709 5.085e-05 0.0260195" quat="-0.0536434 0.4399 -0.0270045 0.896036" mass="4.45566" diaginertia="0.0255574 0.0255082 0.00942882" />
+                  <joint name="torso_4" pos="0 0 0" axis="1 0 0" range="-0.523599 0.523599" actuatorfrcrange="-120 120" />
+                  <!-- <geom size="0.105 0.1" pos="-0.07 0 0.0385" quat="0.707105 0 0.707108 0" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+                  <geom type="capsule" size="0.105 0.2" pos="-0.07 0 0.0385" quat="0.707105 0 0.707108 0" class="collision" />
+                  <body name="link_torso_5" pos="0 0 0.309427">
+                    <inertial pos="-0.0132199 0.000254676 -0.0318761" quat="0.998675 -0.00438307 -0.0510462 0.00477378" mass="12.6659" diaginertia="0.21618 0.167212 0.132309" />
+                    <joint name="torso_5" pos="0 0 0" axis="0 0 1" range="-2.35619 2.35619" actuatorfrcrange="-120 120" />
+                    <!-- <geom size="0.155 0.0675" pos="0 0 0.0075" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+                    <geom type="capsule" size="0.155 0.1350" pos="0 0 0.0075" class="collision"/>
+                    <body name="link_right_arm_0" pos="0 -0.22 0.0800735" quat="0.984808 -0.173648 0 0">
+                      <inertial pos="-0.00316662 0.0343718 -3e-07" quat="0.536676 0.553304 0.439546 0.461122" mass="1.26164" diaginertia="0.00433912 0.00432154 0.00223129" />
+                      <joint name="right_arm_0" pos="0 0 0" axis="0 1 0" range="-3.14159 3.14159" actuatorfrcrange="-70 70" />
+                      <!-- <geom size="0.075 0.035" pos="-0.015 0.018 -0.008" quat="0.707105 0 0.707108 0" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+                      <geom type="capsule" size="0.075 0.0700" pos="-0.015 0.018 -0.008" quat="0.707105 0 0.707108 0" class="collision" />
+                      <body name="link_right_arm_1" quat="0.984808 0.173648 0 0">
+                        <inertial pos="-0.00307855 -0.00124741 -0.0129432" quat="0.691024 -0.061096 -0.016345 0.72006" mass="2.27287" diaginertia="0.00447747 0.0038967 0.00286448" />
+                        <joint name="right_arm_1" pos="0 0 0" axis="1 0 0" range="-3.14159 0.0174533" actuatorfrcrange="-70 70" />
+                        <!-- <geom size="0.05 0.1" pos="0 0 -0.1" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+                        <geom type="capsule" size="0.05 0.2" pos="0 0 -0.1" class="collision" />
+                        <body name="link_right_arm_2">
+                          <inertial pos="0.00115434 -0.00196635 -0.161925" quat="0.998316 -0.0390505 -0.0388849 0.0181103" mass="2.46909" diaginertia="0.0098447 0.00928024 0.00322202" />
+                          <joint name="right_arm_2" pos="0 0 0" axis="0 0 1" range="-3.14159 3.14159" actuatorfrcrange="-70 70" />
+                          <!-- <geom size="0.05 0.04" pos="0.026 0 -0.276" quat="0.707105 0.707108 0 0" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+                          <geom type="capsule" size="0.05 0.080" pos="0.026 0 -0.276" quat="0.707105 0.707108 0 0" class="collision" />
+                          <body name="link_right_arm_3" pos="0.031 0 -0.276">
+                            <inertial pos="-0.0160313 -0.00692891 -0.0454981" quat="0.950945 0.0932571 0.100342 0.277377" mass="2.26099" diaginertia="0.0086724 0.00849326 0.00187523" />
+                            <joint name="right_arm_3" pos="0 0 0" axis="0 1 0" range="-2.61799 0.0174533" actuatorfrcrange="-40 40" />
+                            <!-- <geom size="0.04 0.0575" pos="-0.031 0 -0.1075" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+                            <geom type="capsule" size="0.04 0.1150" pos="-0.031 0 -0.1075" class="collision" />
+                            <body name="link_right_arm_4" pos="-0.031 0 -0.256">
+                              <inertial pos="-1.1e-07 -0.0269604 0.0618211" quat="0.686909 -0.167796 0.167796 0.686909" mass="0.425087" diaginertia="0.000885625 0.00082466 0.000266295" />
+                              <joint name="right_arm_4" pos="0 0 0" axis="0 0 1" range="-3.14159 3.14159" actuatorfrcrange="-10 10" />
+                              <!-- <geom size="0.035 0.0475" pos="0 -0.038 0.0175" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+                              <geom type="capsule" size="0.035 0.095" pos="0 -0.038 0.0175" class="collision" />
+                              <body name="link_right_arm_5">
+                                <inertial pos="0.00318034 -0.00532264 -0.0280966" quat="0.559407 0.0608226 -0.0803636 0.822743" mass="1.59194" diaginertia="0.00262685 0.00255036 0.00151658" />
+                                <joint name="right_arm_5" pos="0 0 0" axis="0 1 0" range="-1.5708 1.91986" actuatorfrcrange="-10 10" />
+                                <!-- <geom size="0.075 0.125" pos="0 0 -0.1" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+                                <geom type="capsule" size="0.075 0.25" pos="0 0 -0.1" class="collision" />
+                                <body name="link_right_arm_6">
+                                  <inertial pos="0.00101419 0.000398553 -0.149904" quat="0.730015 -0.0098152 -0.00428736 0.683347" mass="1.16921" diaginertia="0.00296506 0.00265919 0.00114611" />
+                                  <joint name="right_arm_6" pos="0 0 0" axis="0 0 1" range="-2.70526 2.70526" actuatorfrcrange="-8 8" />
+                                  <body name="ee_finger_r1" pos="0.003 0 -0.2278">
+                                    <inertial pos="0.00278346 -3.29e-06 -0.0257011" quat="0.999784 0 0.0208044 0" mass="0.03327" diaginertia="1.23275e-05 1.066e-05 2.22251e-06" />
+                                    <joint name="gripper_finger_r1" pos="0 0 0" axis="-1 0 0" type="slide" range="-0.05 0" actuatorfrcrange="-1000 1000" />
+                                  </body>
+                                  <body name="ee_finger_r2" pos="-0.003 0 -0.2278" quat="4.48966e-11 0 0 1">
+                                    <inertial pos="0.00278346 -3.29e-06 -0.0257011" quat="0.999784 0 0.0208044 0" mass="0.03327" diaginertia="1.23275e-05 1.066e-05 2.22251e-06" />
+                                    <joint name="gripper_finger_r2" pos="0 0 0" axis="1 0 0" type="slide" range="0 0.05" actuatorfrcrange="-1000 1000" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                    <body name="link_left_arm_0" pos="0 0.22 0.0800735" quat="0.984808 0.173648 0 0">
+                      <inertial pos="-0.00316662 -0.0343715 2.42e-06" quat="0.441442 0.459281 0.538276 0.551768" mass="1.26164" diaginertia="0.0043391 0.00432158 0.00223133" />
+                      <joint name="left_arm_0" pos="0 0 0" axis="0 1 0" range="-3.14159 3.14159" actuatorfrcrange="-70 70" />
+                      <!-- <geom size="0.075 0.035" pos="-0.015 -0.018 -0.008" quat="0.707105 0 0.707108 0" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+                      <geom type="capsule" size="0.075 0.0700" pos="-0.015 -0.018 -0.008" quat="0.707105 0 0.707108 0" class="collision" />
+                      <body name="link_left_arm_1" quat="0.984808 -0.173648 0 0">
+                        <inertial pos="-0.0018347 0.00040596 -0.0100873" quat="0.701113 -0.0246572 -0.049881 0.710875" mass="1.88139" diaginertia="0.00355382 0.00296561 0.0022966" />
+                        <joint name="left_arm_1" pos="0 0 0" axis="1 0 0" range="-0.0174533 3.14159" actuatorfrcrange="-70 70" />
+                        <!-- <geom size="0.05 0.1" pos="0 0 -0.1" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+                        <geom type="capsule" size="0.05 0.2" pos="0 0 -0.1" class="collision" />
+                        <body name="link_left_arm_2">
+                          <inertial pos="0.00066086 -0.00038583 -0.15743" quat="0.999413 -0.00635373 -0.0335732 -0.00246859" mass="2.35634" diaginertia="0.00845197 0.00802394 0.00293109" />
+                          <joint name="left_arm_2" pos="0 0 0" axis="0 0 1" range="-3.14159 3.14159" actuatorfrcrange="-70 70" />
+                          <!-- <geom size="0.05 0.04" pos="0.026 0 -0.276" quat="0.707105 0.707108 0 0" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+                          <geom type="capsule" size="0.05 0.08" pos="0.026 0 -0.276" quat="0.707105 0.707108 0 0" class="collision" />
+                          <body name="link_left_arm_3" pos="0.031 0 -0.276">
+                            <inertial pos="-0.015653 0.00793126 -0.0499794" quat="0.977098 -0.0897025 0.113811 -0.15582" mass="2.00906" diaginertia="0.00798526 0.00783637 0.00146823" />
+                            <joint name="left_arm_3" pos="0 0 0" axis="0 1 0" range="-2.61799 0.0174533" actuatorfrcrange="-40 40" />
+                            <!-- <geom size="0.04 0.0575" pos="-0.031 0 -0.1075" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+                            <geom type="capsule" size="0.04 0.1150" pos="-0.031 0 -0.1075" class="collision" />
+                            <body name="link_left_arm_4" pos="-0.031 0 -0.256">
+                              <inertial pos="1.1e-07 0.0269604 0.0618211" quat="0.686909 0.167796 -0.167796 0.686909" mass="0.425087" diaginertia="0.000885625 0.00082466 0.000266295" />
+                              <joint name="left_arm_4" pos="0 0 0" axis="0 0 1" range="-3.14159 3.14159" actuatorfrcrange="-10 10" />
+                              <!-- <geom size="0.035 0.0475" pos="0 0.038 0.0175" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+                              <geom type="capsule" size="0.035 0.095" pos="0 0.038 0.0175" class="collision" />
+                              <body name="link_left_arm_5">
+                                <inertial pos="0.00340082 0.00576824 -0.0250731" quat="0.874666 -0.0845974 0.0492323 0.474742" mass="1.44265" diaginertia="0.00238544 0.00231489 0.00134498" />
+                                <joint name="left_arm_5" pos="0 0 0" axis="0 1 0" range="-1.5708 1.91986" actuatorfrcrange="-10 10" />
+                                <!-- <geom size="0.075 0.125" pos="0 0 -0.1" type="capsule" contype="1" conaffinity="0" density="0" group="1" class="visualgeom" /> -->
+                                <geom type="capsule" size="0.075 0.25" pos="0 0 -0.1" class="collision" />
+                                <body name="link_left_arm_6">
+                                  <inertial pos="0.000685128 -0.00039364 -0.149904" quat="0.729905 -0.00824405 -0.0146334 0.683342" mass="1.16921" diaginertia="0.0029657 0.00266024 0.00114574" />
+                                  <joint name="left_arm_6" pos="0 0 0" axis="0 0 1" range="-2.70526 2.70526" actuatorfrcrange="-8 8" />
+                                  <site name="end_effector_l" size="0.01" pos="0 0 -0.2278" />
+                                  <body name="ee_finger_l1" pos="0.003 0 -0.2278">
+                                    <inertial pos="0.00278346 -3.29e-06 -0.0257011" quat="0.999784 0 0.0208044 0" mass="0.03327" diaginertia="1.23275e-05 1.066e-05 2.22251e-06" />
+                                    <joint name="gripper_finger_l1" pos="0 0 0" axis="-1 0 0" type="slide" range="-0.05 0" actuatorfrcrange="-1000 1000" />
+                                  </body>
+                                  <body name="ee_finger_l2" pos="-0.003 0 -0.2278" quat="4.48966e-11 0 0 1">
+                                    <inertial pos="0.00278346 -3.29e-06 -0.0257011" quat="0.999784 0 0.0208044 0" mass="0.03327" diaginertia="1.23275e-05 1.066e-05 2.22251e-06" />
+                                    <joint name="gripper_finger_l2" pos="0 0 0" axis="1 0 0" type="slide" range="0 0.05" actuatorfrcrange="-1000 1000" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                    <body name="link_head_1" pos="0.022 0 0.140073">
+                      <inertial pos="-0.0115068 -0.0011427 -0.00031579" quat="0.354317 0.578329 0.650884 0.341093" mass="0.0745058" diaginertia="2.45449e-05 2.18237e-05 1.72614e-05" />
+                      <joint name="head_0" pos="0 0 0" axis="0 0 1" range="-0.523 0.523" actuatorfrcrange="-1000 1000" />
+                      <body name="link_head_2">
+                        <inertial pos="-0.00081966 0.00099024 0.022837" quat="0.797736 0.60274 0.0137914 -0.0114992" mass="0.0358537" diaginertia="2.04697e-05 1.31161e-05 1.02242e-05" />
+                        <joint name="head_1" pos="0 0 0" axis="0 1 0" range="-0.35 1.57" actuatorfrcrange="-1000 1000" />
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="wheel_fr" joint="wheel_fr" ctrllimited="true" ctrlrange="-1 1" gear="1" />
+    <motor name="wheel_fl" joint="wheel_fl" ctrllimited="true" ctrlrange="-1 1" gear="1" />
+    <motor name="wheel_rr" joint="wheel_rr" ctrllimited="true" ctrlrange="-1 1" gear="1" />
+    <motor name="wheel_rl" joint="wheel_rl" ctrllimited="true" ctrlrange="-1 1" gear="1" />
+
+    <motor name="torso_0" joint="torso_0" ctrllimited="true" ctrlrange="-270 270" gear="1" />
+    <motor name="torso_1" joint="torso_1" ctrllimited="true" ctrlrange="-270 270" gear="1" />
+    <motor name="torso_2" joint="torso_2" ctrllimited="true" ctrlrange="-270 270" gear="1" />
+    <motor name="torso_3" joint="torso_3" ctrllimited="true" ctrlrange="-120 120" gear="1" />
+    <motor name="torso_4" joint="torso_4" ctrllimited="true" ctrlrange="-120 120" gear="1" />
+    <motor name="torso_5" joint="torso_5" ctrllimited="true" ctrlrange="-120 120" gear="1" />
+
+    <motor name="right_arm_0" joint="right_arm_0" ctrllimited="true" ctrlrange="-70 70" gear="1" />
+    <motor name="right_arm_1" joint="right_arm_1" ctrllimited="true" ctrlrange="-70 70" gear="1" />
+    <motor name="right_arm_2" joint="right_arm_2" ctrllimited="true" ctrlrange="-70 70" gear="1" />
+    <motor name="right_arm_3" joint="right_arm_3" ctrllimited="true" ctrlrange="-40 40" gear="1" />
+    <motor name="right_arm_4" joint="right_arm_4" ctrllimited="true" ctrlrange="-10 10" gear="1" />
+    <motor name="right_arm_5" joint="right_arm_5" ctrllimited="true" ctrlrange="-10 10" gear="1" />
+    <motor name="right_arm_6" joint="right_arm_6" ctrllimited="true" ctrlrange="-8 8" gear="1" />
+
+    <motor name="gripper_finger_r1" joint="gripper_finger_r1" ctrllimited="true" ctrlrange="-1000 1000" gear="1" />
+    <motor name="gripper_finger_r2" joint="gripper_finger_r2" ctrllimited="true" ctrlrange="-1000 1000" gear="1" />
+
+    <motor name="left_arm_0" joint="left_arm_0" ctrllimited="true" ctrlrange="-70 70" gear="1" />
+    <motor name="left_arm_1" joint="left_arm_1" ctrllimited="true" ctrlrange="-70 70" gear="1" />
+    <motor name="left_arm_2" joint="left_arm_2" ctrllimited="true" ctrlrange="-70 70" gear="1" />
+    <motor name="left_arm_3" joint="left_arm_3" ctrllimited="true" ctrlrange="-40 40" gear="1" />
+    <motor name="left_arm_4" joint="left_arm_4" ctrllimited="true" ctrlrange="-10 10" gear="1" />
+    <motor name="left_arm_5" joint="left_arm_5" ctrllimited="true" ctrlrange="-10 10" gear="1" />
+    <motor name="left_arm_6" joint="left_arm_6" ctrllimited="true" ctrlrange="-8 8" gear="1" />
+
+    <motor name="gripper_finger_l1" joint="gripper_finger_l1" ctrllimited="true" ctrlrange="-1000 1000" gear="1" />
+    <motor name="gripper_finger_l2" joint="gripper_finger_l2" ctrllimited="true" ctrlrange="-1000 1000" gear="1" />
+    
+    <motor name="head_0" joint="head_0" ctrllimited="true" ctrlrange="-1000 1000" gear="1" />
+    <motor name="head_1" joint="head_1" ctrllimited="true" ctrlrange="-1000 1000" gear="1" />
+  </actuator>
+
+  <sensor>
+    <actuatorpos name="wheel_fr_p" actuator="wheel_fr" />
+    <actuatorvel name="wheel_fr_v" actuator="wheel_fr" />
+    <actuatorfrc name="wheel_fr_f" actuator="wheel_fr" noise="0.001" />
+    <actuatorpos name="wheel_fl_p" actuator="wheel_fl" />
+    <actuatorvel name="wheel_fl_v" actuator="wheel_fl" />
+    <actuatorfrc name="wheel_fl_f" actuator="wheel_fl" noise="0.001" />
+    <actuatorpos name="wheel_rr_p" actuator="wheel_rr" />
+    <actuatorvel name="wheel_rr_v" actuator="wheel_rr" />
+    <actuatorfrc name="wheel_rr_f" actuator="wheel_rr" noise="0.001" />
+    <actuatorpos name="wheel_rl_p" actuator="wheel_rl" />
+    <actuatorvel name="wheel_rl_v" actuator="wheel_rl" />
+    <actuatorfrc name="wheel_rl_f" actuator="wheel_rl" noise="0.001" />
+    <actuatorpos name="torso_0_p" actuator="torso_0" />
+    <actuatorvel name="torso_0_v" actuator="torso_0" />
+    <actuatorfrc name="torso_0_f" actuator="torso_0" noise="0.001" />
+    <actuatorpos name="torso_1_p" actuator="torso_1" />
+    <actuatorvel name="torso_1_v" actuator="torso_1" />
+    <actuatorfrc name="torso_1_f" actuator="torso_1" noise="0.001" />
+    <actuatorpos name="torso_2_p" actuator="torso_2" />
+    <actuatorvel name="torso_2_v" actuator="torso_2" />
+    <actuatorfrc name="torso_2_f" actuator="torso_2" noise="0.001" />
+    <actuatorpos name="torso_3_p" actuator="torso_3" />
+    <actuatorvel name="torso_3_v" actuator="torso_3" />
+    <actuatorfrc name="torso_3_f" actuator="torso_3" noise="0.001" />
+    <actuatorpos name="torso_4_p" actuator="torso_4" />
+    <actuatorvel name="torso_4_v" actuator="torso_4" />
+    <actuatorfrc name="torso_4_f" actuator="torso_4" noise="0.001" />
+    <actuatorpos name="torso_5_p" actuator="torso_5" />
+    <actuatorvel name="torso_5_v" actuator="torso_5" />
+    <actuatorfrc name="torso_5_f" actuator="torso_5" noise="0.001" />
+    <actuatorpos name="right_arm_0_p" actuator="right_arm_0" />
+    <actuatorvel name="right_arm_0_v" actuator="right_arm_0" />
+    <actuatorfrc name="right_arm_0_f" actuator="right_arm_0" noise="0.001" />
+    <actuatorpos name="right_arm_1_p" actuator="right_arm_1" />
+    <actuatorvel name="right_arm_1_v" actuator="right_arm_1" />
+    <actuatorfrc name="right_arm_1_f" actuator="right_arm_1" noise="0.001" />
+    <actuatorpos name="right_arm_2_p" actuator="right_arm_2" />
+    <actuatorvel name="right_arm_2_v" actuator="right_arm_2" />
+    <actuatorfrc name="right_arm_2_f" actuator="right_arm_2" noise="0.001" />
+    <actuatorpos name="right_arm_3_p" actuator="right_arm_3" />
+    <actuatorvel name="right_arm_3_v" actuator="right_arm_3" />
+    <actuatorfrc name="right_arm_3_f" actuator="right_arm_3" noise="0.001" />
+    <actuatorpos name="right_arm_4_p" actuator="right_arm_4" />
+    <actuatorvel name="right_arm_4_v" actuator="right_arm_4" />
+    <actuatorfrc name="right_arm_4_f" actuator="right_arm_4" noise="0.001" />
+    <actuatorpos name="right_arm_5_p" actuator="right_arm_5" />
+    <actuatorvel name="right_arm_5_v" actuator="right_arm_5" />
+    <actuatorfrc name="right_arm_5_f" actuator="right_arm_5" noise="0.001" />
+    <actuatorpos name="right_arm_6_p" actuator="right_arm_6" />
+    <actuatorvel name="right_arm_6_v" actuator="right_arm_6" />
+    <actuatorfrc name="right_arm_6_f" actuator="right_arm_6" noise="0.001" />
+    <actuatorpos name="gripper_finger_r1_p" actuator="gripper_finger_r1" />
+    <actuatorvel name="gripper_finger_r1_v" actuator="gripper_finger_r1" />
+    <actuatorfrc name="gripper_finger_r1_f" actuator="gripper_finger_r1" noise="0.001" />
+    <actuatorpos name="gripper_finger_r2_p" actuator="gripper_finger_r2" />
+    <actuatorvel name="gripper_finger_r2_v" actuator="gripper_finger_r2" />
+    <actuatorfrc name="gripper_finger_r2_f" actuator="gripper_finger_r2" noise="0.001" />
+    <actuatorpos name="left_arm_0_p" actuator="left_arm_0" />
+    <actuatorvel name="left_arm_0_v" actuator="left_arm_0" />
+    <actuatorfrc name="left_arm_0_f" actuator="left_arm_0" noise="0.001" />
+    <actuatorpos name="left_arm_1_p" actuator="left_arm_1" />
+    <actuatorvel name="left_arm_1_v" actuator="left_arm_1" />
+    <actuatorfrc name="left_arm_1_f" actuator="left_arm_1" noise="0.001" />
+    <actuatorpos name="left_arm_2_p" actuator="left_arm_2" />
+    <actuatorvel name="left_arm_2_v" actuator="left_arm_2" />
+    <actuatorfrc name="left_arm_2_f" actuator="left_arm_2" noise="0.001" />
+    <actuatorpos name="left_arm_3_p" actuator="left_arm_3" />
+    <actuatorvel name="left_arm_3_v" actuator="left_arm_3" />
+    <actuatorfrc name="left_arm_3_f" actuator="left_arm_3" noise="0.001" />
+    <actuatorpos name="left_arm_4_p" actuator="left_arm_4" />
+    <actuatorvel name="left_arm_4_v" actuator="left_arm_4" />
+    <actuatorfrc name="left_arm_4_f" actuator="left_arm_4" noise="0.001" />
+    <actuatorpos name="left_arm_5_p" actuator="left_arm_5" />
+    <actuatorvel name="left_arm_5_v" actuator="left_arm_5" />
+    <actuatorfrc name="left_arm_5_f" actuator="left_arm_5" noise="0.001" />
+    <actuatorpos name="left_arm_6_p" actuator="left_arm_6" />
+    <actuatorvel name="left_arm_6_v" actuator="left_arm_6" />
+    <actuatorfrc name="left_arm_6_f" actuator="left_arm_6" noise="0.001" />
+    <actuatorpos name="gripper_finger_l1_p" actuator="gripper_finger_l1" />
+    <actuatorvel name="gripper_finger_l1_v" actuator="gripper_finger_l1" />
+    <actuatorfrc name="gripper_finger_l1_f" actuator="gripper_finger_l1" noise="0.001" />
+    <actuatorpos name="gripper_finger_l2_p" actuator="gripper_finger_l2" />
+    <actuatorvel name="gripper_finger_l2_v" actuator="gripper_finger_l2" />
+    <actuatorfrc name="gripper_finger_l2_f" actuator="gripper_finger_l2" noise="0.001" />
+    <actuatorpos name="head_0_p" actuator="head_0" />
+    <actuatorvel name="head_0_v" actuator="head_0" />
+    <actuatorfrc name="head_0_f" actuator="head_0" noise="0.001" />
+    <actuatorpos name="head_1_p" actuator="head_1" />
+    <actuatorvel name="head_1_v" actuator="head_1" />
+    <actuatorfrc name="head_1_f" actuator="head_1" noise="0.001" />
+    <framequat name="orientation" objtype="site" noise="0.001" objname="imu" />
+    <gyro name="angular-velocity" site="imu" noise="0.005" cutoff="34.9" />
+  </sensor>
+</mujoco>
